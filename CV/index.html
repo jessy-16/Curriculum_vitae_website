@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Portfolio</title>
+
+        <link rel="stylesheet" href="styles/main.css">
+    </head>
+
+    <body>
+        <nav>
+        <ul>
+            <li><a href="#Haut-de-page">Accueil</a></li>
+            <li><a href="#Skills section">Skills</a></li>
+            <li><a href="#Hobbies section">Infos</a></li>
+            <li><a href="#projets section">Projects</a></li>
+            <li><a href="#Testimonial section">Testimonials</a></li>
+            <li><a href="#bas-de-page">Contact</a></li>
+        </ul>
+            <button id="darkModeToggle">Dark/Normal Mode</button>
+    </nav>
+         <section id="Haut-de-page"></section>
+        <section class="hero">
+            <div class="hero-text">
+               <h1 id="profileName">Jessyca Kioubia</h1>
+                <p id ="hero-description">Bachelor’s student in Data & AI with a strong scientific background,
+I am skilled in data analysis, information extraction, and Python development to deliver actionable results.
+Diligent and independent, I want to actively contribute to data projects within a company through an internship.</p>
+                    <button id="changePhotoBtn">Changer la photo</button>
+            </div>
+            <div class="hero-image">
+                <img id= "profileImg" src="https://i.pinimg.com/1200x/76/94/73/7694733f502645906cbb489014f6bce8.jpg" alt="My Photo">
+            </div>
+        </section>
+        <section id="Skills section"></section>
+        <section class="skills">
+    <h2>Skills</h2>
+
+    <div class="badges">
+        <span class="bdg html">HTML</span>
+        <span class="bdg css">CSS</span>
+        <span class="bdg js">JavaScript</span>
+        <span class="bdg git">Git</span>
+        <span class="bdg c">C</span>
+        <span class="bdg Streamlit">Streamlit</span>
+        <span class="bdg Python">Python</span>
+        <span class="bdg SQL">SQL</span>
+    </div>
+    <p id = "selectedSkillText">Selected Skill: none</p>
+        
+</section>
+
+        <section id="Hobbies section"></section>
+        <section class="info">
+            <div class="info-box">
+                <h2>Hobbies</h2>
+                <ul>
+                    <li>Producer</li>
+                    <li>Travel</li>
+                    <li>Reading</li>
+                    <li>Painting</li>
+                </ul>
+            </div>
+            <div class="info-box">
+                <h2>Languages</h2>
+                <ul>
+                    <li>English</li>
+                    <li>French</li>
+                    <li>Spanish</li>
+                </ul>
+            </div>
+        </section>
+        <section id="projets section"></section>
+        <section class="projects">
+    <h2>Projects</h2>
+
+    <div class="carousel">
+
+        <div class="carousel-track">
+
+            <div class="project-card">
+                <img src="images/img_9.jpg">
+                <h3>App for producers</h3>
+                <p> Python and Streamlit.</p>
+            </div>
+
+            <div class="project-card">
+                <img src="images/img_10.jpg">
+                <h3>App of informations extraction</h3>
+                <p> Python,Streamlit, PyPDF2 and regex.</p>
+            </div>
+
+            <div class="project-card">
+                <img src="images/img_11.jpg">
+                <h3>Website</h3>
+                <p> HTML/CSS and Javascript.</p>
+            </div>
+
+            <div class="project-card">
+                <img src="images/img_8.jpg">
+                <h3>The Game of the Life</h3>
+                <p> C language.</p>
+            </div>
+
+            <div class="project-card">
+                <img src="images/img_12.jpg">
+                <h3>Helios AI</h3>
+                <p> Python, flask, HTML/CSS, SQLite, JavaScript.</p>
+            </div>
+
+        </div>
+        </div>
+
+        
+        </section>
+         <section id="Testimonial section"></section>
+
+<section class="testimonial">
+    <h2>Testimonials</h2>
+
+    <div class="cards">
+
+        <div class="card-item">
+            <h4>Jessyca</h4>
+            <span class="crd html">CARD</span>
+            <p>Data engineer</p>
+        </div>
+
+        <div class="card-item">
+            <h4>Emmanuelle</h4>
+            <span class="crd css">CARD</span>
+            <p>AI engineer</p>
+        </div>
+
+        <div class="card-item">
+            <h4>Jessykia</h4>
+            <span class="crd js">CARD</span>
+            <p>Cybersecurity engineer</p>
+        </div>
+
+    </div>
+
+</section>
+        <footer>
+      <section id="bas-de-page">
+        <h2>Contact</h2>
+       
+      </section>
+      
+      <section class="contact">
+        <form class="contact-form">
+          <div class="input-box">
+            <label for="email">Email address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="example@email.com"
+              required
+            />
+            <p>We'll never share your email</p>
+          </div>
+
+          <div class="input-box">
+            <label for="message">Your Message</label>
+            <textarea
+              id="message_me"
+              rows="5"
+              placeholder="Write your message here..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-send">Submit</button>
+        </form>
+      </section>
+      <p>© 2026 Jessyca Kioubia. All Rights Reserved.</p>
+    </footer>
+
+        <script src ="script.js"></script>
+        <script>
+
+        const track = document.querySelector('.carousel-track');
+        const items = document.querySelectorAll('.project-card');
+
+        let index = 0;
+
+        function slide() {
+        index++;
+
+        if (index >= items.length) {
+        index = 0;
+        }
+
+        track.style.transform = `translateX(-${index * 325}px)`;
+        }
+
+        setInterval(slide, 3000);
+
+        
+        const button = document.getElementById("darkModeToggle");
+
+        button.addEventListener("click", function() {
+        document.body.classList.toggle("dark");
+});
+
+        </script>
+
+    </body>
+</html>
